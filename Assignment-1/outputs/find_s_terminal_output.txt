@@ -1,0 +1,44 @@
+==================================================================================
+TRACE 1: Find-S on EnjoySport Dataset (In-Class)
+Attributes: Sky, AirTemp, Humidity, Wind, Water, Forecast
+==================================================================================
+Step 0: Initial
+   Action     : Initialize to most specific hypothesis h0
+   Hypothesis : <Ø, Ø, Ø, Ø, Ø, Ø>
+Step 1: ['Sunny', 'Warm', 'Normal', 'Strong', 'Warm', 'Same'] -> Yes
+   Action     : Positive example: replace Ø with attribute values
+   Hypothesis : <Sunny, Warm, Normal, Strong, Warm, Same>
+Step 2: ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same'] -> Yes
+   Action     : Positive example: generalize attribute index(es) [2] to '?'
+   Hypothesis : <Sunny, Warm, ?, Strong, Warm, Same>
+Step 3: ['Rainy', 'Cold', 'High', 'Strong', 'Warm', 'Change'] -> No
+   Action     : Negative example: ignored by Find-S (no change)
+   Hypothesis : <Sunny, Warm, ?, Strong, Warm, Same>
+Step 4: ['Sunny', 'Warm', 'High', 'Strong', 'Cool', 'Change'] -> Yes
+   Action     : Positive example: generalize attribute index(es) [4, 5] to '?'
+   Hypothesis : <Sunny, Warm, ?, Strong, ?, ?>
+==================================================================================
+TRACE 2: Find-S on Post-Class OutdoorCricket Dataset
+Attributes: Weather, Temperature, Wind, DayType, Ground
+==================================================================================
+Step 0: Initial
+   Action     : Initialize to most specific hypothesis h0
+   Hypothesis : <Ø, Ø, Ø, Ø, Ø>
+Step 1: ['Clear', 'Mild', 'Calm', 'Weekend', 'Dry'] -> Yes
+   Action     : Positive example: replace Ø with attribute values
+   Hypothesis : <Clear, Mild, Calm, Weekend, Dry>
+Step 2: ['Clear', 'Hot', 'Calm', 'Weekend', 'Dry'] -> Yes
+   Action     : Positive example: generalize attribute index(es) [1] to '?'
+   Hypothesis : <Clear, ?, Calm, Weekend, Dry>
+Step 3: ['Rain', 'Cool', 'Breezy', 'Weekday', 'Wet'] -> No
+   Action     : Negative example: ignored by Find-S (no change)
+   Hypothesis : <Clear, ?, Calm, Weekend, Dry>
+Step 4: ['Clear', 'Mild', 'Breezy', 'Weekend', 'Dry'] -> Yes
+   Action     : Positive example: generalize attribute index(es) [2] to '?'
+   Hypothesis : <Clear, ?, ?, Weekend, Dry>
+Step 5: ['Overcast', 'Mild', 'Calm', 'Weekday', 'Wet'] -> No
+   Action     : Negative example: ignored by Find-S (no change)
+   Hypothesis : <Clear, ?, ?, Weekend, Dry>
+Step 6: ['Clear', 'Hot', 'Breezy', 'Weekend', 'Dry'] -> Yes
+   Action     : Positive example: already consistent (no change)
+   Hypothesis : <Clear, ?, ?, Weekend, Dry>

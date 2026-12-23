@@ -1,0 +1,41 @@
+==================================================================================
+CANDIDATE-ELIMINATION BOUNDARIES (EnjoySport)
+==================================================================================
+Final Specific Boundary S: [['Sunny', 'Warm', '?', 'Strong', '?', '?']]
+Final General Boundary  G: [['Sunny', '?', '?', '?', '?', '?'], ['?', 'Warm', '?', '?', '?', '?']]
+
+==================================================================================
+IN-CLASS DECISION SHEET: INSIDE OR OUTSIDE VERSION SPACE
+==================================================================================
+  [INSIDE ] <Sunny, Warm, ?, Strong, ?, ?>  -- Consistent with all 4 examples (S <= h <= G)
+  [INSIDE ] <Sunny, ?, ?, Strong, ?, ?>  -- Consistent with all 4 examples (S <= h <= G)
+  [INSIDE ] <Sunny, Warm, ?, ?, ?, ?>  -- Consistent with all 4 examples (S <= h <= G)
+  [INSIDE ] <?, Warm, ?, Strong, ?, ?>  -- Consistent with all 4 examples (S <= h <= G)
+  [INSIDE ] <Sunny, ?, ?, ?, ?, ?>  -- Consistent with all 4 examples (S <= h <= G)
+  [INSIDE ] <?, Warm, ?, ?, ?, ?>  -- Consistent with all 4 examples (S <= h <= G)
+  [OUTSIDE] <?, ?, ?, Strong, ?, ?>  -- Fails at least one training example
+  [OUTSIDE] <Sunny, Cold, ?, Strong, ?, ?>  -- Fails at least one training example
+  [OUTSIDE] <Sunny, Warm, High, Strong, ?, ?>  -- Fails at least one training example
+  [OUTSIDE] <?, ?, ?, ?, ?, ?>  -- Fails at least one training example
+
+==================================================================================
+HYPOTHESIS-SPACE COUNTING EXERCISE (Reference + 2 New Attribute Sets)
+==================================================================================
+
+Reference: EnjoySport (6 attributes)
+  Attributes & sizes        : {'Sky': 3, 'AirTemp': 2, 'Humidity': 2, 'Wind': 2, 'Water': 2, 'Forecast': 2}
+  Distinct instances |X|    : 96
+  Syntactically distinct |H|: 5,120
+  Semantically distinct  |H|: 973
+
+New Attribute Set 1: Hospital Triage Priority (4 attributes)
+  Attributes & sizes        : {'AgeGroup': 3, 'Fever': 3, 'OxygenSat': 2, 'ChestPain': 2}
+  Distinct instances |X|    : 36
+  Syntactically distinct |H|: 400
+  Semantically distinct  |H|: 145
+
+New Attribute Set 2: Student Internship Shortlisting (5 attributes)
+  Attributes & sizes        : {'CGPA_Band': 3, 'CodingTest': 2, 'Projects': 3, 'Communication': 2, 'Availability': 2}
+  Distinct instances |X|    : 72
+  Syntactically distinct |H|: 1,600
+  Semantically distinct  |H|: 433

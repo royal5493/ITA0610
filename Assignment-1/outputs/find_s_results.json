@@ -1,0 +1,301 @@
+{
+  "enjoysport": {
+    "attributes": {
+      "Sky": [
+        "Sunny",
+        "Cloudy",
+        "Rainy"
+      ],
+      "AirTemp": [
+        "Warm",
+        "Cold"
+      ],
+      "Humidity": [
+        "Normal",
+        "High"
+      ],
+      "Wind": [
+        "Strong",
+        "Weak"
+      ],
+      "Water": [
+        "Warm",
+        "Cool"
+      ],
+      "Forecast": [
+        "Same",
+        "Change"
+      ]
+    },
+    "final_hypothesis": [
+      "Sunny",
+      "Warm",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ],
+    "steps": [
+      {
+        "step": 0,
+        "example": null,
+        "label": null,
+        "action": "Initialize to most specific hypothesis h0",
+        "hypothesis": [
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8"
+        ]
+      },
+      {
+        "step": 1,
+        "example": [
+          "Sunny",
+          "Warm",
+          "Normal",
+          "Strong",
+          "Warm",
+          "Same"
+        ],
+        "label": "Yes",
+        "action": "Positive example: replace \u00d8 with attribute values",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "Normal",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 2,
+        "example": [
+          "Sunny",
+          "Warm",
+          "High",
+          "Strong",
+          "Warm",
+          "Same"
+        ],
+        "label": "Yes",
+        "action": "Positive example: generalize attribute index(es) [2] to '?'",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 3,
+        "example": [
+          "Rainy",
+          "Cold",
+          "High",
+          "Strong",
+          "Warm",
+          "Change"
+        ],
+        "label": "No",
+        "action": "Negative example: ignored by Find-S (no change)",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 4,
+        "example": [
+          "Sunny",
+          "Warm",
+          "High",
+          "Strong",
+          "Cool",
+          "Change"
+        ],
+        "label": "Yes",
+        "action": "Positive example: generalize attribute index(es) [4, 5] to '?'",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      }
+    ]
+  },
+  "post_class": {
+    "attributes": {
+      "Weather": [
+        "Clear",
+        "Overcast",
+        "Rain"
+      ],
+      "Temperature": [
+        "Mild",
+        "Hot",
+        "Cool"
+      ],
+      "Wind": [
+        "Calm",
+        "Breezy"
+      ],
+      "DayType": [
+        "Weekend",
+        "Weekday"
+      ],
+      "Ground": [
+        "Dry",
+        "Wet"
+      ]
+    },
+    "final_hypothesis": [
+      "Clear",
+      "?",
+      "?",
+      "Weekend",
+      "Dry"
+    ],
+    "steps": [
+      {
+        "step": 0,
+        "example": null,
+        "label": null,
+        "action": "Initialize to most specific hypothesis h0",
+        "hypothesis": [
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8"
+        ]
+      },
+      {
+        "step": 1,
+        "example": [
+          "Clear",
+          "Mild",
+          "Calm",
+          "Weekend",
+          "Dry"
+        ],
+        "label": "Yes",
+        "action": "Positive example: replace \u00d8 with attribute values",
+        "hypothesis": [
+          "Clear",
+          "Mild",
+          "Calm",
+          "Weekend",
+          "Dry"
+        ]
+      },
+      {
+        "step": 2,
+        "example": [
+          "Clear",
+          "Hot",
+          "Calm",
+          "Weekend",
+          "Dry"
+        ],
+        "label": "Yes",
+        "action": "Positive example: generalize attribute index(es) [1] to '?'",
+        "hypothesis": [
+          "Clear",
+          "?",
+          "Calm",
+          "Weekend",
+          "Dry"
+        ]
+      },
+      {
+        "step": 3,
+        "example": [
+          "Rain",
+          "Cool",
+          "Breezy",
+          "Weekday",
+          "Wet"
+        ],
+        "label": "No",
+        "action": "Negative example: ignored by Find-S (no change)",
+        "hypothesis": [
+          "Clear",
+          "?",
+          "Calm",
+          "Weekend",
+          "Dry"
+        ]
+      },
+      {
+        "step": 4,
+        "example": [
+          "Clear",
+          "Mild",
+          "Breezy",
+          "Weekend",
+          "Dry"
+        ],
+        "label": "Yes",
+        "action": "Positive example: generalize attribute index(es) [2] to '?'",
+        "hypothesis": [
+          "Clear",
+          "?",
+          "?",
+          "Weekend",
+          "Dry"
+        ]
+      },
+      {
+        "step": 5,
+        "example": [
+          "Overcast",
+          "Mild",
+          "Calm",
+          "Weekday",
+          "Wet"
+        ],
+        "label": "No",
+        "action": "Negative example: ignored by Find-S (no change)",
+        "hypothesis": [
+          "Clear",
+          "?",
+          "?",
+          "Weekend",
+          "Dry"
+        ]
+      },
+      {
+        "step": 6,
+        "example": [
+          "Clear",
+          "Hot",
+          "Breezy",
+          "Weekend",
+          "Dry"
+        ],
+        "label": "Yes",
+        "action": "Positive example: already consistent (no change)",
+        "hypothesis": [
+          "Clear",
+          "?",
+          "?",
+          "Weekend",
+          "Dry"
+        ]
+      }
+    ]
+  }
+}

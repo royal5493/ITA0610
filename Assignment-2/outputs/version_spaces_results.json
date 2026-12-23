@@ -1,0 +1,393 @@
+{
+  "S": [
+    [
+      "Sunny",
+      "Warm",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ]
+  ],
+  "G": [
+    [
+      "Sunny",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "?",
+      "Warm",
+      "?",
+      "?",
+      "?",
+      "?"
+    ]
+  ],
+  "trace": [
+    {
+      "step": 0,
+      "example": null,
+      "label": null,
+      "S": [
+        [
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8",
+          "\u00d8"
+        ]
+      ],
+      "G": [
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "step": 1,
+      "example": [
+        "Sunny",
+        "Warm",
+        "Normal",
+        "Strong",
+        "Warm",
+        "Same"
+      ],
+      "label": "Yes",
+      "S": [
+        [
+          "Sunny",
+          "Warm",
+          "Normal",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      ],
+      "G": [
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "step": 2,
+      "example": [
+        "Sunny",
+        "Warm",
+        "High",
+        "Strong",
+        "Warm",
+        "Same"
+      ],
+      "label": "Yes",
+      "S": [
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      ],
+      "G": [
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "example": [
+        "Rainy",
+        "Cold",
+        "High",
+        "Strong",
+        "Warm",
+        "Change"
+      ],
+      "label": "No",
+      "S": [
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      ],
+      "G": [
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "Same"
+        ]
+      ]
+    },
+    {
+      "step": 4,
+      "example": [
+        "Sunny",
+        "Warm",
+        "High",
+        "Strong",
+        "Cool",
+        "Change"
+      ],
+      "label": "Yes",
+      "S": [
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ],
+      "G": [
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    }
+  ],
+  "decision_sheet": [
+    {
+      "hypothesis": [
+        "Sunny",
+        "Warm",
+        "?",
+        "Strong",
+        "?",
+        "?"
+      ],
+      "in_version_space": true,
+      "reason": "Consistent with all 4 examples (S <= h <= G)"
+    },
+    {
+      "hypothesis": [
+        "Sunny",
+        "?",
+        "?",
+        "Strong",
+        "?",
+        "?"
+      ],
+      "in_version_space": true,
+      "reason": "Consistent with all 4 examples (S <= h <= G)"
+    },
+    {
+      "hypothesis": [
+        "Sunny",
+        "Warm",
+        "?",
+        "?",
+        "?",
+        "?"
+      ],
+      "in_version_space": true,
+      "reason": "Consistent with all 4 examples (S <= h <= G)"
+    },
+    {
+      "hypothesis": [
+        "?",
+        "Warm",
+        "?",
+        "Strong",
+        "?",
+        "?"
+      ],
+      "in_version_space": true,
+      "reason": "Consistent with all 4 examples (S <= h <= G)"
+    },
+    {
+      "hypothesis": [
+        "Sunny",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+      ],
+      "in_version_space": true,
+      "reason": "Consistent with all 4 examples (S <= h <= G)"
+    },
+    {
+      "hypothesis": [
+        "?",
+        "Warm",
+        "?",
+        "?",
+        "?",
+        "?"
+      ],
+      "in_version_space": true,
+      "reason": "Consistent with all 4 examples (S <= h <= G)"
+    },
+    {
+      "hypothesis": [
+        "?",
+        "?",
+        "?",
+        "Strong",
+        "?",
+        "?"
+      ],
+      "in_version_space": false,
+      "reason": "Fails at least one training example"
+    },
+    {
+      "hypothesis": [
+        "Sunny",
+        "Cold",
+        "?",
+        "Strong",
+        "?",
+        "?"
+      ],
+      "in_version_space": false,
+      "reason": "Fails at least one training example"
+    },
+    {
+      "hypothesis": [
+        "Sunny",
+        "Warm",
+        "High",
+        "Strong",
+        "?",
+        "?"
+      ],
+      "in_version_space": false,
+      "reason": "Fails at least one training example"
+    },
+    {
+      "hypothesis": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+      ],
+      "in_version_space": false,
+      "reason": "Fails at least one training example"
+    }
+  ],
+  "counting_sets": [
+    {
+      "name": "Reference: EnjoySport (6 attributes)",
+      "attributes": {
+        "Sky": 3,
+        "AirTemp": 2,
+        "Humidity": 2,
+        "Wind": 2,
+        "Water": 2,
+        "Forecast": 2
+      },
+      "domain_sizes": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distinct_instances": 96,
+      "syntactically_distinct_hypotheses": 5120,
+      "semantically_distinct_hypotheses": 973
+    },
+    {
+      "name": "New Attribute Set 1: Hospital Triage Priority (4 attributes)",
+      "attributes": {
+        "AgeGroup": 3,
+        "Fever": 3,
+        "OxygenSat": 2,
+        "ChestPain": 2
+      },
+      "domain_sizes": [
+        3,
+        3,
+        2,
+        2
+      ],
+      "distinct_instances": 36,
+      "syntactically_distinct_hypotheses": 400,
+      "semantically_distinct_hypotheses": 145
+    },
+    {
+      "name": "New Attribute Set 2: Student Internship Shortlisting (5 attributes)",
+      "attributes": {
+        "CGPA_Band": 3,
+        "CodingTest": 2,
+        "Projects": 3,
+        "Communication": 2,
+        "Availability": 2
+      },
+      "domain_sizes": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "distinct_instances": 72,
+      "syntactically_distinct_hypotheses": 1600,
+      "semantically_distinct_hypotheses": 433
+    }
+  ]
+}
