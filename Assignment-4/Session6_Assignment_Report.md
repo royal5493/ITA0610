@@ -1,7 +1,7 @@
 # ITA0610 – Machine Learning | Slot B – Session 6
 ## Candidate Elimination Algorithm, Version Space & Lab-2 Pseudocode
 
-**Student:** N.Jashwanh Royal | **Register No:** 192424256  
+**Student:** N.Jashwanth Royal | **Register No:** 192424256  
 **Faculty:** Samuel Rajesh Babu R | **Term:** HS1 Dec 2026 – Mar 2027 (UG)  
 **Deliverables Covered:** Post-Class Assignment — (1) Candidate Elimination Trace on a New 4-Example Dataset (`LoanApproval`), (2) Complete Version Space Diagram, (3) Version Space Voting Verification, and (4) Lab-2 Pseudocode for Candidate Elimination.
 
