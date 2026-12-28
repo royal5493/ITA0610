@@ -1,0 +1,57 @@
+==============================================================================
+ITA0610 - MACHINE LEARNING | SESSION 6 (CANDIDATE ELIMINATION ALGORITHM)
+4-Example LoanApproval Dataset — Boundary Trace & Complete Version Space
+==============================================================================
+
+Training Dataset (data/loan_approval.csv):
+  Income Credit     Job Collateral History Approved
+0   High   Good  Stable        Yes   Clean      Yes
+1   High   Good  Stable         No   Clean      Yes
+2    Low   Poor  Stable         No    Late       No
+3   High   Good  Stable        Yes    Late      Yes
+
+Step 0 (Init):
+  S0 = ['<Ø, Ø, Ø, Ø, Ø>']
+  G0 = ['<?, ?, ?, ?, ?>']
+
+Step 1: Example ('High', 'Good', 'Stable', 'Yes', 'Clean') -> Yes
+  Action: Generalized S to <High, Good, Stable, Yes, Clean>
+  S1 = ['<High, Good, Stable, Yes, Clean>']
+  G1 = ['<?, ?, ?, ?, ?>']
+
+Step 2: Example ('High', 'Good', 'Stable', 'No', 'Clean') -> Yes
+  Action: Generalized S to <High, Good, Stable, ?, Clean>
+  S2 = ['<High, Good, Stable, ?, Clean>']
+  G2 = ['<?, ?, ?, ?, ?>']
+
+Step 3: Example ('Low', 'Poor', 'Stable', 'No', 'Late') -> No
+  Action: Specialized G against negative example -> <High, ?, ?, ?, ?>, <?, Good, ?, ?, ?>, <?, ?, ?, ?, Clean>
+  S3 = ['<High, Good, Stable, ?, Clean>']
+  G3 = ['<High, ?, ?, ?, ?>', '<?, Good, ?, ?, ?>', '<?, ?, ?, ?, Clean>']
+
+Step 4: Example ('High', 'Good', 'Stable', 'Yes', 'Late') -> Yes
+  Action: Pruned inconsistent G: <?, ?, ?, ?, Clean>; Generalized S to <High, Good, Stable, ?, ?>
+  S4 = ['<High, Good, Stable, ?, ?>']
+  G4 = ['<High, ?, ?, ?, ?>', '<?, Good, ?, ?, ?>']
+
+------------------------------------------------------------------------------
+COMPLETE VERSION SPACE VS_{H,D} (6 consistent hypotheses)
+------------------------------------------------------------------------------
+  1. <?, Good, ?, ?, ?                    >  [G (General Boundary)]
+  2. <High, ?, ?, ?, ?                    >  [G (General Boundary)]
+  3. <?, Good, Stable, ?, ?               >  [Intermediate]
+  4. <High, ?, Stable, ?, ?               >  [Intermediate]
+  5. <High, Good, ?, ?, ?                 >  [Intermediate]
+  6. <High, Good, Stable, ?, ?            >  [S (Specific Boundary)]
+
+Consistency Verification: ALL 6 Version Space hypotheses are 100% consistent with D.
+
+------------------------------------------------------------------------------
+VERSION SPACE CLASSIFICATION (VOTING ON UNSEEN INSTANCES)
+------------------------------------------------------------------------------
+  ('High', 'Good', 'Stable', 'No', 'Late') -> Yes: 6, No: 0  =>  Yes (Unanimous)
+  ('Low', 'Poor', 'Temp', 'Yes', 'Clean') -> Yes: 0, No: 6  =>  No (Unanimous)
+  ('High', 'Good', 'Temp', 'No', 'Late') -> Yes: 3, No: 3  =>  Tie (3 Yes / 3 No — Uncertain)
+  ('High', 'Poor', 'Stable', 'Yes', 'Clean') -> Yes: 2, No: 4  =>  No (Majority 4/6)
+
+Saved structured results to C:\Users\jaswa\.gemini\antigravity\scratch\ITA0610\Assignment-4\outputs\session6_results.json

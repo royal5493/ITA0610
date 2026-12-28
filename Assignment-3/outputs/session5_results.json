@@ -1,0 +1,390 @@
+{
+  "primary_dataset": {
+    "file": "data/enjoysport.csv",
+    "attributes": [
+      "Sky",
+      "AirTemp",
+      "Humidity",
+      "Wind",
+      "Water",
+      "Forecast"
+    ],
+    "target": "EnjoySport",
+    "num_instances": 4,
+    "final_hypothesis": [
+      "Sunny",
+      "Warm",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ],
+    "trace": [
+      {
+        "step": 0,
+        "example": null,
+        "label": "INIT",
+        "action": "Initialize to most specific hypothesis",
+        "hypothesis": [
+          "Ø",
+          "Ø",
+          "Ø",
+          "Ø",
+          "Ø",
+          "Ø"
+        ]
+      },
+      {
+        "step": 1,
+        "example": [
+          "Sunny",
+          "Warm",
+          "Normal",
+          "Strong",
+          "Warm",
+          "Same"
+        ],
+        "label": "Yes",
+        "action": "First positive example -> replace Ø with attribute values",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "Normal",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 2,
+        "example": [
+          "Sunny",
+          "Warm",
+          "High",
+          "Strong",
+          "Warm",
+          "Same"
+        ],
+        "label": "Yes",
+        "action": "Generalized Humidity(Normal->High) to '?'",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 3,
+        "example": [
+          "Rainy",
+          "Cold",
+          "High",
+          "Strong",
+          "Warm",
+          "Change"
+        ],
+        "label": "No",
+        "action": "Negative example -> ignored by Find-S",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 4,
+        "example": [
+          "Sunny",
+          "Warm",
+          "High",
+          "Strong",
+          "Cool",
+          "Change"
+        ],
+        "label": "Yes",
+        "action": "Generalized Water(Warm->Cool), Forecast(Same->Change) to '?'",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      }
+    ]
+  },
+  "debugging_exercise": {
+    "buggy_final_hypothesis": [
+      "?",
+      "?",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ],
+    "fixed_final_hypothesis": [
+      "Sunny",
+      "Warm",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ],
+    "buggy_trace": [
+      {
+        "step": 1,
+        "example": [
+          "Sunny",
+          "Warm",
+          "Normal",
+          "Strong",
+          "Warm",
+          "Same"
+        ],
+        "label": "Yes",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "Normal",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 2,
+        "example": [
+          "Sunny",
+          "Warm",
+          "High",
+          "Strong",
+          "Warm",
+          "Same"
+        ],
+        "label": "Yes",
+        "hypothesis": [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "Warm",
+          "Same"
+        ]
+      },
+      {
+        "step": 3,
+        "example": [
+          "Rainy",
+          "Cold",
+          "High",
+          "Strong",
+          "Warm",
+          "Change"
+        ],
+        "label": "No",
+        "hypothesis": [
+          "?",
+          "?",
+          "?",
+          "Strong",
+          "Warm",
+          "?"
+        ]
+      },
+      {
+        "step": 4,
+        "example": [
+          "Sunny",
+          "Warm",
+          "High",
+          "Strong",
+          "Cool",
+          "Change"
+        ],
+        "label": "Yes",
+        "hypothesis": [
+          "?",
+          "?",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      }
+    ]
+  },
+  "extension_dataset": {
+    "file": "data/student_placement.csv",
+    "attributes": [
+      "CGPA_Band",
+      "CodingSkill",
+      "Internship",
+      "Projects",
+      "Communication"
+    ],
+    "target": "Placed",
+    "num_instances": 7,
+    "final_hypothesis": [
+      "High",
+      "Strong",
+      "?",
+      "?",
+      "?"
+    ],
+    "trace": [
+      {
+        "step": 0,
+        "example": null,
+        "label": "INIT",
+        "action": "Initialize to most specific hypothesis",
+        "hypothesis": [
+          "Ø",
+          "Ø",
+          "Ø",
+          "Ø",
+          "Ø"
+        ]
+      },
+      {
+        "step": 1,
+        "example": [
+          "High",
+          "Strong",
+          "Yes",
+          "3+",
+          "Good"
+        ],
+        "label": "Yes",
+        "action": "First positive example -> replace Ø with attribute values",
+        "hypothesis": [
+          "High",
+          "Strong",
+          "Yes",
+          "3+",
+          "Good"
+        ]
+      },
+      {
+        "step": 2,
+        "example": [
+          "High",
+          "Strong",
+          "No",
+          "3+",
+          "Good"
+        ],
+        "label": "Yes",
+        "action": "Generalized Internship(Yes->No) to '?'",
+        "hypothesis": [
+          "High",
+          "Strong",
+          "?",
+          "3+",
+          "Good"
+        ]
+      },
+      {
+        "step": 3,
+        "example": [
+          "Low",
+          "Weak",
+          "No",
+          "0",
+          "Average"
+        ],
+        "label": "No",
+        "action": "Negative example -> ignored by Find-S",
+        "hypothesis": [
+          "High",
+          "Strong",
+          "?",
+          "3+",
+          "Good"
+        ]
+      },
+      {
+        "step": 4,
+        "example": [
+          "High",
+          "Strong",
+          "Yes",
+          "1-2",
+          "Good"
+        ],
+        "label": "Yes",
+        "action": "Generalized Projects(3+->1-2) to '?'",
+        "hypothesis": [
+          "High",
+          "Strong",
+          "?",
+          "?",
+          "Good"
+        ]
+      },
+      {
+        "step": 5,
+        "example": [
+          "Medium",
+          "Weak",
+          "Yes",
+          "1-2",
+          "Average"
+        ],
+        "label": "No",
+        "action": "Negative example -> ignored by Find-S",
+        "hypothesis": [
+          "High",
+          "Strong",
+          "?",
+          "?",
+          "Good"
+        ]
+      },
+      {
+        "step": 6,
+        "example": [
+          "High",
+          "Strong",
+          "No",
+          "1-2",
+          "Average"
+        ],
+        "label": "Yes",
+        "action": "Generalized Communication(Good->Average) to '?'",
+        "hypothesis": [
+          "High",
+          "Strong",
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "step": 7,
+        "example": [
+          "Low",
+          "Strong",
+          "No",
+          "0",
+          "Good"
+        ],
+        "label": "No",
+        "action": "Negative example -> ignored by Find-S",
+        "hypothesis": [
+          "High",
+          "Strong",
+          "?",
+          "?",
+          "?"
+        ]
+      }
+    ]
+  }
+}

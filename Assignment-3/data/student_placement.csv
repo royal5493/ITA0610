@@ -1,0 +1,8 @@
+CGPA_Band,CodingSkill,Internship,Projects,Communication,Placed
+High,Strong,Yes,3+,Good,Yes
+High,Strong,No,3+,Good,Yes
+Low,Weak,No,0,Average,No
+High,Strong,Yes,1-2,Good,Yes
+Medium,Weak,Yes,1-2,Average,No
+High,Strong,No,1-2,Average,Yes
+Low,Strong,No,0,Good,No

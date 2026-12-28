@@ -1,0 +1,5 @@
+Income,Credit,Job,Collateral,History,Approved
+High,Good,Stable,Yes,Clean,Yes
+High,Good,Stable,No,Clean,Yes
+Low,Poor,Stable,No,Late,No
+High,Good,Stable,Yes,Late,Yes

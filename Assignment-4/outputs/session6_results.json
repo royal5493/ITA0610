@@ -1,0 +1,318 @@
+{
+  "dataset": "data/loan_approval.csv",
+  "attributes": [
+    "Income",
+    "Credit",
+    "Job",
+    "Collateral",
+    "History"
+  ],
+  "domains": {
+    "Income": [
+      "High",
+      "Low"
+    ],
+    "Credit": [
+      "Good",
+      "Poor"
+    ],
+    "Job": [
+      "Stable",
+      "Temp"
+    ],
+    "Collateral": [
+      "Yes",
+      "No"
+    ],
+    "History": [
+      "Clean",
+      "Late"
+    ]
+  },
+  "final_S": [
+    [
+      "High",
+      "Good",
+      "Stable",
+      "?",
+      "?"
+    ]
+  ],
+  "final_G": [
+    [
+      "High",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "?",
+      "Good",
+      "?",
+      "?",
+      "?"
+    ]
+  ],
+  "version_space": [
+    [
+      "?",
+      "Good",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "High",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "?",
+      "Good",
+      "Stable",
+      "?",
+      "?"
+    ],
+    [
+      "High",
+      "?",
+      "Stable",
+      "?",
+      "?"
+    ],
+    [
+      "High",
+      "Good",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "High",
+      "Good",
+      "Stable",
+      "?",
+      "?"
+    ]
+  ],
+  "trace": [
+    {
+      "step": 0,
+      "example": null,
+      "label": "INIT",
+      "notes": "Initialize S0 to most specific hypothesis and G0 to most general hypothesis.",
+      "S": [
+        [
+          "Ø",
+          "Ø",
+          "Ø",
+          "Ø",
+          "Ø"
+        ]
+      ],
+      "G": [
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "step": 1,
+      "example": [
+        "High",
+        "Good",
+        "Stable",
+        "Yes",
+        "Clean"
+      ],
+      "label": "Yes",
+      "notes": "Generalized S to <High, Good, Stable, Yes, Clean>",
+      "S": [
+        [
+          "High",
+          "Good",
+          "Stable",
+          "Yes",
+          "Clean"
+        ]
+      ],
+      "G": [
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "step": 2,
+      "example": [
+        "High",
+        "Good",
+        "Stable",
+        "No",
+        "Clean"
+      ],
+      "label": "Yes",
+      "notes": "Generalized S to <High, Good, Stable, ?, Clean>",
+      "S": [
+        [
+          "High",
+          "Good",
+          "Stable",
+          "?",
+          "Clean"
+        ]
+      ],
+      "G": [
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "example": [
+        "Low",
+        "Poor",
+        "Stable",
+        "No",
+        "Late"
+      ],
+      "label": "No",
+      "notes": "Specialized G against negative example -> <High, ?, ?, ?, ?>, <?, Good, ?, ?, ?>, <?, ?, ?, ?, Clean>",
+      "S": [
+        [
+          "High",
+          "Good",
+          "Stable",
+          "?",
+          "Clean"
+        ]
+      ],
+      "G": [
+        [
+          "High",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Good",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "Clean"
+        ]
+      ]
+    },
+    {
+      "step": 4,
+      "example": [
+        "High",
+        "Good",
+        "Stable",
+        "Yes",
+        "Late"
+      ],
+      "label": "Yes",
+      "notes": "Pruned inconsistent G: <?, ?, ?, ?, Clean>; Generalized S to <High, Good, Stable, ?, ?>",
+      "S": [
+        [
+          "High",
+          "Good",
+          "Stable",
+          "?",
+          "?"
+        ]
+      ],
+      "G": [
+        [
+          "High",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Good",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    }
+  ],
+  "voting": [
+    {
+      "instance": [
+        "High",
+        "Good",
+        "Stable",
+        "No",
+        "Late"
+      ],
+      "yes_votes": 6,
+      "no_votes": 0,
+      "decision": "Yes (Unanimous)"
+    },
+    {
+      "instance": [
+        "Low",
+        "Poor",
+        "Temp",
+        "Yes",
+        "Clean"
+      ],
+      "yes_votes": 0,
+      "no_votes": 6,
+      "decision": "No (Unanimous)"
+    },
+    {
+      "instance": [
+        "High",
+        "Good",
+        "Temp",
+        "No",
+        "Late"
+      ],
+      "yes_votes": 3,
+      "no_votes": 3,
+      "decision": "Tie (3 Yes / 3 No — Uncertain)"
+    },
+    {
+      "instance": [
+        "High",
+        "Poor",
+        "Stable",
+        "Yes",
+        "Clean"
+      ],
+      "yes_votes": 2,
+      "no_votes": 4,
+      "decision": "No (Majority 4/6)"
+    }
+  ]
+}

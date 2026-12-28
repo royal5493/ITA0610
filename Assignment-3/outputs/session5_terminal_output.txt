@@ -1,0 +1,100 @@
+==============================================================================
+ITA0610 - MACHINE LEARNING | SESSION 5 (LAB SESSION 1)
+Python Environment Setup, CSV Loading & Find-S Algorithm
+==============================================================================
+NumPy Version : 2.5.5
+Pandas Version: 3.1.2
+
+------------------------------------------------------------------------------
+PART 1 & 2: LOAD PRIMARY CSV (enjoysport.csv) AND RUN FIND-S
+------------------------------------------------------------------------------
+Dataset File      : enjoysport.csv
+Total Instances   : 4
+Feature Attributes: ['Sky', 'AirTemp', 'Humidity', 'Wind', 'Water', 'Forecast'] (6 attributes)
+Target Class Col  : EnjoySport
+Class Distribution: {'Yes': 3, 'No': 1}
+
+Training Instances:
+     Sky AirTemp Humidity    Wind Water Forecast EnjoySport
+0  Sunny    Warm   Normal  Strong  Warm     Same        Yes
+1  Sunny    Warm     High  Strong  Warm     Same        Yes
+2  Rainy    Cold     High  Strong  Warm   Change         No
+3  Sunny    Warm     High  Strong  Cool   Change        Yes
+
+Initial Hypothesis h0: <Ø, Ø, Ø, Ø, Ø, Ø>
+Step 1 [Positive #1] ('Sunny', 'Warm', 'Normal', 'Strong', 'Warm', 'Same') -> Yes
+    Action    : First positive example -> replace Ø with attribute values
+    Hypothesis: <Sunny, Warm, Normal, Strong, Warm, Same>
+Step 2 [Positive #2] ('Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same') -> Yes
+    Action    : Generalized Humidity(Normal->High) to '?'
+    Hypothesis: <Sunny, Warm, ?, Strong, Warm, Same>
+Step 3 [Negative]    ('Rainy', 'Cold', 'High', 'Strong', 'Warm', 'Change') -> No
+    Action    : Negative example -> ignored by Find-S
+    Hypothesis: <Sunny, Warm, ?, Strong, Warm, Same> (unchanged)
+Step 4 [Positive #3] ('Sunny', 'Warm', 'High', 'Strong', 'Cool', 'Change') -> Yes
+    Action    : Generalized Water(Warm->Cool), Forecast(Same->Change) to '?'
+    Hypothesis: <Sunny, Warm, ?, Strong, ?, ?>
+
+Final Maximally Specific Hypothesis: <Sunny, Warm, ?, Strong, ?, ?>
+
+------------------------------------------------------------------------------
+PART 3: DEBUGGING EXERCISE — BUGGY vs FIXED FIND-S
+------------------------------------------------------------------------------
+Running BUGGY Find-S (missing class label check):
+Step 1 ('Sunny', 'Warm', 'Normal', 'Strong', 'Warm', 'Same') -> Yes  |  Buggy h = <Sunny, Warm, Normal, Strong, Warm, Same>
+Step 2 ('Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same') -> Yes  |  Buggy h = <Sunny, Warm, ?, Strong, Warm, Same>
+Step 3 ('Rainy', 'Cold', 'High', 'Strong', 'Warm', 'Change') -> No  |  Buggy h = <?, ?, ?, Strong, Warm, ?>
+Step 4 ('Sunny', 'Warm', 'High', 'Strong', 'Cool', 'Change') -> Yes  |  Buggy h = <?, ?, ?, Strong, ?, ?>
+
+[BUGGY] Final Hypothesis: <?, ?, ?, Strong, ?, ?>
+  -> ERROR: Over-generalized because negative Example 3 (Rainy, Cold, ..., No) was not filtered out!
+
+Comparison:
+  Buggy Find-S Output : <?, ?, ?, Strong, ?, ?>  (WRONG - generalized on 'No')
+  Fixed Find-S Output : <Sunny, Warm, ?, Strong, ?, ?>  (CORRECT - ignores 'No')
+
+------------------------------------------------------------------------------
+PART 4 (EXTENSION): RUN FIND-S ON SECOND CSV (student_placement.csv)
+------------------------------------------------------------------------------
+Dataset File      : student_placement.csv
+Total Instances   : 7
+Feature Attributes: ['CGPA_Band', 'CodingSkill', 'Internship', 'Projects', 'Communication'] (5 attributes)
+Target Class Col  : Placed
+Class Distribution: {'Yes': 4, 'No': 3}
+
+Training Instances:
+  CGPA_Band CodingSkill Internship Projects Communication Placed
+0      High      Strong        Yes       3+          Good    Yes
+1      High      Strong         No       3+          Good    Yes
+2       Low        Weak         No        0       Average     No
+3      High      Strong        Yes      1-2          Good    Yes
+4    Medium        Weak        Yes      1-2       Average     No
+5      High      Strong         No      1-2       Average    Yes
+6       Low      Strong         No        0          Good     No
+
+Initial Hypothesis h0: <Ø, Ø, Ø, Ø, Ø>
+Step 1 [Positive #1] ('High', 'Strong', 'Yes', '3+', 'Good') -> Yes
+    Action    : First positive example -> replace Ø with attribute values
+    Hypothesis: <High, Strong, Yes, 3+, Good>
+Step 2 [Positive #2] ('High', 'Strong', 'No', '3+', 'Good') -> Yes
+    Action    : Generalized Internship(Yes->No) to '?'
+    Hypothesis: <High, Strong, ?, 3+, Good>
+Step 3 [Negative]    ('Low', 'Weak', 'No', '0', 'Average') -> No
+    Action    : Negative example -> ignored by Find-S
+    Hypothesis: <High, Strong, ?, 3+, Good> (unchanged)
+Step 4 [Positive #3] ('High', 'Strong', 'Yes', '1-2', 'Good') -> Yes
+    Action    : Generalized Projects(3+->1-2) to '?'
+    Hypothesis: <High, Strong, ?, ?, Good>
+Step 5 [Negative]    ('Medium', 'Weak', 'Yes', '1-2', 'Average') -> No
+    Action    : Negative example -> ignored by Find-S
+    Hypothesis: <High, Strong, ?, ?, Good> (unchanged)
+Step 6 [Positive #4] ('High', 'Strong', 'No', '1-2', 'Average') -> Yes
+    Action    : Generalized Communication(Good->Average) to '?'
+    Hypothesis: <High, Strong, ?, ?, ?>
+Step 7 [Negative]    ('Low', 'Strong', 'No', '0', 'Good') -> No
+    Action    : Negative example -> ignored by Find-S
+    Hypothesis: <High, Strong, ?, ?, ?> (unchanged)
+
+Final Maximally Specific Hypothesis: <High, Strong, ?, ?, ?>
+
+Saved structured results to C:\Users\jaswa\.gemini\antigravity\scratch\ITA0610\Assignment-3\outputs\session5_results.json
