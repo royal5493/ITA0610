@@ -1,6 +1,7 @@
 # ITA0610 – Machine Learning | Slot B – Session 3
 ## Concept Learning & Find-S Algorithm
 
+**Student:** N.Jashwanh Royal | **Register No:** 192424256  
 **Faculty:** Samuel Rajesh Babu R | **Term:** HS1 Dec – Mar 2027 (UG)  
 **Deliverables Covered:** Pre-Class (`EnjoySport` Attributes), In-Class (Hypothesis Ordering Diagram + `EnjoySport` Find-S Trace), and Post-Class (Find-S Trace on New Dataset, Two Limitations with Examples, and Python/Jupyter Lab-1 Environment Setup).
 

@@ -91,7 +91,7 @@ Running Candidate-Elimination (`version_spaces_candidate_elim.py`) on the 4 `Enj
 - **Proposed Capstone Title:** *Explainable Machine Learning Pipeline for Early Intrusion & Phishing Threat Detection in Campus/Hospital Networks*
 - **Domain & ML Techniques:** Supervised classification (Decision Trees, Random Forest, SVM, Neural Networks) with feature-importance explainability on network/URL datasets.
 - **Team Roster:**
-  1. **Member 1 (Team Lead):** *[Your Name — Register Number]*
+  1. **Member 1 (Team Lead):** N.Jashwanh Royal — 192424256
   2. **Member 2:** *[Teammate Name — Register Number]*
   3. **Member 3:** *[Teammate Name — Register Number]*
 

@@ -1,6 +1,7 @@
 # ITA0610 – Machine Learning | Slot B – Session 5 (Lab Session 1)
 ## Python Environment Setup, CSV Dataset Loading & Find-S Algorithm
 
+**Student:** N.Jashwanh Royal | **Register No:** 192424256  
 **Faculty:** Samuel Rajesh Babu R | **Term:** HS1 Dec 2026 – Mar 2027 (UG)  
 **Deliverables Covered:** Pre-Lab Pseudocode, Lab Record (Program, Output Screenshots, Observations), Debugging Exercise (Fixing Negative-Example Generalization), and Post-Class Extension (Find-S on a Second CSV Dataset).
 
