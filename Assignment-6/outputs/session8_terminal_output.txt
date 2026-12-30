@@ -1,0 +1,22 @@
+=== ITA0610 Session 8: Inductive Bias & Futility of Bias-Free Learning ===
+Small Instance Space X (|X| = 4): [['Sunny', 'Warm'], ['Rainy', 'Cold'], ['Sunny', 'Cold'], ['Rainy', 'Warm']]
+Unbiased Hypothesis Space H' = Power Set P(X): |H'| = 2^4 = 16 hypotheses
+
+Training Set D_c (2 examples):
+  x1 = ('Sunny', 'Warm') -> Positive (1)
+  x2 = ('Rainy', 'Cold') -> Negative (0)
+
+Consistent Hypotheses in Version Space VS(H', D_c): 4 hypotheses
+  [Format: (h(x1), h(x2), h(x3), h(x4))]
+  h1: (1, 0, 0, 0)
+  h2: (1, 0, 0, 1)
+  h3: (1, 0, 1, 0)
+  h4: (1, 0, 1, 1)
+
+Classification of Unseen Instances under Unbiased Learner:
+  ('Sunny', 'Cold') -> Pos=2/4, Neg=2/4 => UNCERTAIN (50/50 tie — cannot classify)
+  ('Rainy', 'Warm') -> Pos=2/4, Neg=2/4 => UNCERTAIN (50/50 tie — cannot classify)
+
+Conclusion: For EVERY unseen instance x not in D_c, hypotheses in VS(H', D_c)
+pair up symmetrically (h agrees with x=+1, its twin agrees with x=0),
+yielding an exact 50/50 split. A bias-free learner CANNOT generalize!

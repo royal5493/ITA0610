@@ -1,0 +1,87 @@
+{
+  "instance_space": [
+    [
+      "Sunny",
+      "Warm"
+    ],
+    [
+      "Rainy",
+      "Cold"
+    ],
+    [
+      "Sunny",
+      "Cold"
+    ],
+    [
+      "Rainy",
+      "Warm"
+    ]
+  ],
+  "num_instances": 4,
+  "num_hypotheses_unbiased": 16,
+  "training_examples": [
+    {
+      "instance": [
+        "Sunny",
+        "Warm"
+      ],
+      "label": "Positive (1)"
+    },
+    {
+      "instance": [
+        "Rainy",
+        "Cold"
+      ],
+      "label": "Negative (0)"
+    }
+  ],
+  "version_space_size": 4,
+  "version_space_vectors": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ]
+  ],
+  "unseen_votes": [
+    {
+      "instance": [
+        "Sunny",
+        "Cold"
+      ],
+      "positive_votes": 2,
+      "negative_votes": 2,
+      "total_vs": 4,
+      "classification": "UNCERTAIN (50/50 tie \u2014 cannot classify)"
+    },
+    {
+      "instance": [
+        "Rainy",
+        "Warm"
+      ],
+      "positive_votes": 2,
+      "negative_votes": 2,
+      "total_vs": 4,
+      "classification": "UNCERTAIN (50/50 tie \u2014 cannot classify)"
+    }
+  ]
+}
