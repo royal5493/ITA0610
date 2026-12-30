@@ -1,0 +1,62 @@
+=== ITA0610 Lab Session 2: Candidate Elimination Algorithm ===
+Dataset: enjoysport.csv (4 instances, 6 attributes)
+
+--- Step-by-Step Trace of S and G ---
+Init:
+  S = { <Ø, Ø, Ø, Ø, Ø, Ø> }
+  G = { <?, ?, ?, ?, ?, ?> }
+Example 1 [Yes]: <Sunny, Warm, Normal, Strong, Warm, Same>
+  S = { <Sunny, Warm, Normal, Strong, Warm, Same> }
+  G = { <?, ?, ?, ?, ?, ?> }
+Example 2 [Yes]: <Sunny, Warm, High, Strong, Warm, Same>
+  S = { <Sunny, Warm, ?, Strong, Warm, Same> }
+  G = { <?, ?, ?, ?, ?, ?> }
+Example 3 [No]: <Rainy, Cold, High, Strong, Warm, Change>
+  S = { <Sunny, Warm, ?, Strong, Warm, Same> }
+  G = { <Sunny, ?, ?, ?, ?, ?>, <?, Warm, ?, ?, ?, ?>, <?, ?, ?, ?, ?, Same> }
+Example 4 [Yes]: <Sunny, Warm, High, Strong, Cool, Change>
+  S = { <Sunny, Warm, ?, Strong, ?, ?> }
+  G = { <Sunny, ?, ?, ?, ?, ?>, <?, Warm, ?, ?, ?, ?> }
+
+--- Learned Version Space (6 Hypotheses) ---
+  H1: <?, Warm, ?, ?, ?, ?>
+  H2: <?, Warm, ?, Strong, ?, ?>
+  H3: <Sunny, ?, ?, ?, ?, ?>
+  H4: <Sunny, ?, ?, Strong, ?, ?>
+  H5: <Sunny, Warm, ?, ?, ?, ?>
+  H6: <Sunny, Warm, ?, Strong, ?, ?>
+
+--- In-Class Unseen Instance Classification ---
+  U1 (In-Class): <Sunny, Warm, Normal, Strong, Cool, Change> -> POSITIVE (Pos=6/6, Neg=0/6)
+  U2 (In-Class): <Rainy, Cold, Normal, Weak, Warm, Same> -> NEGATIVE (Pos=0/6, Neg=6/6)
+  U3 (In-Class): <Sunny, Warm, Normal, Weak, Warm, Same> -> UNCERTAIN (Pos=3/6, Neg=3/6)
+
+=== Debugging Exercise: G Retains Hypotheses Not More General Than S ===
+
+[BUGGY] Missing 'any(more_general(g, s) for s in S)' check:
+  Final S (Buggy) = { <Sunny, Warm, ?, Strong, ?, ?> }
+  Final G (Buggy) (3 hypotheses):
+    <Sunny, ?, ?, ?, ?, ?>  <-- VALID (>= S)
+    <?, Warm, ?, ?, ?, ?>  <-- VALID (>= S)
+    <?, ?, ?, ?, Cool, ?>  <-- SPURIOUS (NOT >= S!)
+
+[FIXED] With 'any(more_general(g, s) for s in S)' pruning:
+  Final S (Fixed) = { <Sunny, Warm, ?, Strong, ?, ?> }
+  Final G (Fixed) (2 hypotheses):
+    <Sunny, ?, ?, ?, ?, ?>  <-- VALID (>= S)
+    <?, Warm, ?, ?, ?, ?>  <-- VALID (>= S)
+
+=== After-Class Extension: 3 Additional Unseen Instances ===
+
+E1 (Extension): <Sunny, Warm, High, Weak, Cool, Change>
+  Verdict: UNCERTAIN (Positive votes: 3/6, Negative votes: 3/6)
+  Covered by (+) : <?, Warm, ?, ?, ?, ?>, <Sunny, ?, ?, ?, ?, ?>, <Sunny, Warm, ?, ?, ?, ?>
+  Rejected by (-): <?, Warm, ?, Strong, ?, ?>, <Sunny, ?, ?, Strong, ?, ?>, <Sunny, Warm, ?, Strong, ?, ?>
+
+E2 (Extension): <Sunny, Cold, Normal, Strong, Warm, Same>
+  Verdict: UNCERTAIN (Positive votes: 2/6, Negative votes: 4/6)
+  Covered by (+) : <Sunny, ?, ?, ?, ?, ?>, <Sunny, ?, ?, Strong, ?, ?>
+  Rejected by (-): <?, Warm, ?, ?, ?, ?>, <?, Warm, ?, Strong, ?, ?>, <Sunny, Warm, ?, ?, ?, ?>, <Sunny, Warm, ?, Strong, ?, ?>
+
+E3 (Extension): <Sunny, Warm, Normal, Strong, Warm, Change>
+  Verdict: POSITIVE (Positive votes: 6/6, Negative votes: 0/6)

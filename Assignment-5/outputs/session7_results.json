@@ -1,0 +1,754 @@
+{
+  "dataset": [
+    {
+      "Sky": "Sunny",
+      "AirTemp": "Warm",
+      "Humidity": "Normal",
+      "Wind": "Strong",
+      "Water": "Warm",
+      "Forecast": "Same",
+      "EnjoySport": "Yes"
+    },
+    {
+      "Sky": "Sunny",
+      "AirTemp": "Warm",
+      "Humidity": "High",
+      "Wind": "Strong",
+      "Water": "Warm",
+      "Forecast": "Same",
+      "EnjoySport": "Yes"
+    },
+    {
+      "Sky": "Rainy",
+      "AirTemp": "Cold",
+      "Humidity": "High",
+      "Wind": "Strong",
+      "Water": "Warm",
+      "Forecast": "Change",
+      "EnjoySport": "No"
+    },
+    {
+      "Sky": "Sunny",
+      "AirTemp": "Warm",
+      "Humidity": "High",
+      "Wind": "Strong",
+      "Water": "Cool",
+      "Forecast": "Change",
+      "EnjoySport": "Yes"
+    }
+  ],
+  "candidate_elimination": {
+    "feature_cols": [
+      "Sky",
+      "AirTemp",
+      "Humidity",
+      "Wind",
+      "Water",
+      "Forecast"
+    ],
+    "S_final": [
+      [
+        "Sunny",
+        "Warm",
+        "?",
+        "Strong",
+        "?",
+        "?"
+      ]
+    ],
+    "G_final": [
+      [
+        "Sunny",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+      ],
+      [
+        "?",
+        "Warm",
+        "?",
+        "?",
+        "?",
+        "?"
+      ]
+    ],
+    "trace": [
+      {
+        "step": 0,
+        "example": null,
+        "label": "Init",
+        "S": [
+          [
+            "\u00d8",
+            "\u00d8",
+            "\u00d8",
+            "\u00d8",
+            "\u00d8",
+            "\u00d8"
+          ]
+        ],
+        "G": [
+          [
+            "?",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
+      {
+        "step": 1,
+        "example": {
+          "Sky": "Sunny",
+          "AirTemp": "Warm",
+          "Humidity": "Normal",
+          "Wind": "Strong",
+          "Water": "Warm",
+          "Forecast": "Same"
+        },
+        "label": "Yes",
+        "S": [
+          [
+            "Sunny",
+            "Warm",
+            "Normal",
+            "Strong",
+            "Warm",
+            "Same"
+          ]
+        ],
+        "G": [
+          [
+            "?",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
+      {
+        "step": 2,
+        "example": {
+          "Sky": "Sunny",
+          "AirTemp": "Warm",
+          "Humidity": "High",
+          "Wind": "Strong",
+          "Water": "Warm",
+          "Forecast": "Same"
+        },
+        "label": "Yes",
+        "S": [
+          [
+            "Sunny",
+            "Warm",
+            "?",
+            "Strong",
+            "Warm",
+            "Same"
+          ]
+        ],
+        "G": [
+          [
+            "?",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
+      {
+        "step": 3,
+        "example": {
+          "Sky": "Rainy",
+          "AirTemp": "Cold",
+          "Humidity": "High",
+          "Wind": "Strong",
+          "Water": "Warm",
+          "Forecast": "Change"
+        },
+        "label": "No",
+        "S": [
+          [
+            "Sunny",
+            "Warm",
+            "?",
+            "Strong",
+            "Warm",
+            "Same"
+          ]
+        ],
+        "G": [
+          [
+            "Sunny",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "Warm",
+            "?",
+            "?",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "?",
+            "?",
+            "?",
+            "?",
+            "Same"
+          ]
+        ]
+      },
+      {
+        "step": 4,
+        "example": {
+          "Sky": "Sunny",
+          "AirTemp": "Warm",
+          "Humidity": "High",
+          "Wind": "Strong",
+          "Water": "Cool",
+          "Forecast": "Change"
+        },
+        "label": "Yes",
+        "S": [
+          [
+            "Sunny",
+            "Warm",
+            "?",
+            "Strong",
+            "?",
+            "?"
+          ]
+        ],
+        "G": [
+          [
+            "Sunny",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "Warm",
+            "?",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      }
+    ]
+  },
+  "version_space": [
+    [
+      "?",
+      "Warm",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "?",
+      "Warm",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ],
+    [
+      "Sunny",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "Sunny",
+      "?",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ],
+    [
+      "Sunny",
+      "Warm",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "Sunny",
+      "Warm",
+      "?",
+      "Strong",
+      "?",
+      "?"
+    ]
+  ],
+  "in_class_unseen": [
+    {
+      "name": "U1 (In-Class)",
+      "instance": [
+        "Sunny",
+        "Warm",
+        "Normal",
+        "Strong",
+        "Cool",
+        "Change"
+      ],
+      "verdict": "positive",
+      "positive_votes": 6,
+      "negative_votes": 0,
+      "total_hypotheses": 6,
+      "positive_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ],
+      "negative_hypotheses": []
+    },
+    {
+      "name": "U2 (In-Class)",
+      "instance": [
+        "Rainy",
+        "Cold",
+        "Normal",
+        "Weak",
+        "Warm",
+        "Same"
+      ],
+      "verdict": "negative",
+      "positive_votes": 0,
+      "negative_votes": 6,
+      "total_hypotheses": 6,
+      "positive_hypotheses": [],
+      "negative_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "name": "U3 (In-Class)",
+      "instance": [
+        "Sunny",
+        "Warm",
+        "Normal",
+        "Weak",
+        "Warm",
+        "Same"
+      ],
+      "verdict": "uncertain",
+      "positive_votes": 3,
+      "negative_votes": 3,
+      "total_hypotheses": 6,
+      "positive_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ],
+      "negative_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ]
+    }
+  ],
+  "debugging_buggy_G_final": [
+    [
+      "Sunny",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "?",
+      "Warm",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "?",
+      "?",
+      "?",
+      "?",
+      "Cool",
+      "?"
+    ]
+  ],
+  "debugging_fixed_G_final": [
+    [
+      "Sunny",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    [
+      "?",
+      "Warm",
+      "?",
+      "?",
+      "?",
+      "?"
+    ]
+  ],
+  "extension_unseen": [
+    {
+      "name": "E1 (Extension)",
+      "instance": [
+        "Sunny",
+        "Warm",
+        "High",
+        "Weak",
+        "Cool",
+        "Change"
+      ],
+      "verdict": "uncertain",
+      "positive_votes": 3,
+      "negative_votes": 3,
+      "total_hypotheses": 6,
+      "positive_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ],
+      "negative_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "name": "E2 (Extension)",
+      "instance": [
+        "Sunny",
+        "Cold",
+        "Normal",
+        "Strong",
+        "Warm",
+        "Same"
+      ],
+      "verdict": "uncertain",
+      "positive_votes": 2,
+      "negative_votes": 4,
+      "total_hypotheses": 6,
+      "positive_hypotheses": [
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ],
+      "negative_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "name": "E3 (Extension)",
+      "instance": [
+        "Sunny",
+        "Warm",
+        "Normal",
+        "Strong",
+        "Warm",
+        "Change"
+      ],
+      "verdict": "positive",
+      "positive_votes": 6,
+      "negative_votes": 0,
+      "total_hypotheses": 6,
+      "positive_hypotheses": [
+        [
+          "?",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "?",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "Sunny",
+          "Warm",
+          "?",
+          "Strong",
+          "?",
+          "?"
+        ]
+      ],
+      "negative_hypotheses": []
+    }
+  ]
+}
